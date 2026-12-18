@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touchpoint Ledger: split sales credit across marketing channels</title>
+  <meta name="description" content="A browser playground for rule-based marketing attribution: first-touch, last-touch, even split and 40/20/40.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Attribution playground</p>
+      <h1>Touchpoint Ledger</h1>
+      <p class="tagline">Customers see ads, open emails and search before they buy. Who gets the credit for the sale?
+        Pick a rule and watch each channel's share change.</p>
+      <p class="inspired">Inspired by problems in marketing analytics. All data is invented for a made-up online design-tools store.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel controls" aria-label="Settings">
+      <div class="control">
+        <label for="lookback">Lookback window</label>
+        <select id="lookback">
+          <option value="7">7 days before purchase</option>
+          <option value="14">14 days before purchase</option>
+          <option value="30" selected>30 days before purchase</option>
+        </select>
+      </div>
+      <fieldset class="control">
+        <legend>Credit rule</legend>
+        <div class="segmented" id="rule-buttons"></div>
+      </fieldset>
+      <div class="control">
+        <span class="control-title" id="data-source">Built-in sample data</span>
+        <div class="button-row">
+          <button id="reshuffle" type="button">Reshuffle data</button>
+          <button id="reset" type="button" class="secondary">Back to sample</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <section class="panel">
+      <h2>Credit by channel: <span id="rule-name"></span></h2>
+      <p class="hint" id="rule-description"></p>
+      <div class="chart" id="chart"></div>
+      <p class="hint" id="unattributed-note"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Compare two rules</h2>
+      <p class="hint">How many dollars, and how many percentage points of credit, each channel gains or loses going from rule A to rule B.</p>
+      <div class="compare-controls">
+        <label>Rule A <select id="compare-a"></select></label>
+        <span class="arrow">→</span>
+        <label>Rule B <select id="compare-b"></select></label>
+      </div>
+      <div class="table-scroll"><table id="diff-table"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Journeys</h2>
+      <p class="hint">Each row is one customer, oldest touch first. The number on each touch is its share of the sale under the current rule.
+        Crossed-out touches fall outside the lookback window.</p>
+      <div class="journey-list" id="journey-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/ssikder2/touchpoint-attribution-lab">Built by Shams Sikder with Claude Code</a>
+    </div>
+  </footer>
+</body>
+</html>
